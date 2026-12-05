@@ -107,6 +107,24 @@ const bannerColors = {
 
 // Imagens de fundo das faixas (recortes dos prints do jogo, em imagens/areas/)
 const bannerImages = {
+    "Barriga de Jabu-Jabu": "imagens/areas/barriga-de-jabu-jabu.jpg",
+    "Campo de Hyrule": "imagens/areas/campo-de-hyrule.jpg",
+    "Castelo de Hyrule": "imagens/areas/castelo-de-hyrule.jpg",
+    "Caverna dos Dodongos": "imagens/areas/caverna-dos-dodongos.jpg",
+    "Cemitério": "imagens/areas/cemiterio.jpg",
+    "Cidade do Castelo": "imagens/areas/cidade-do-castelo.jpg",
+    "Cidade Goron": "imagens/areas/cidade-goron.jpg",
+    "Cratera da Montanha da Morte": "imagens/areas/cratera-da-montanha-da-morte.jpg",
+    "Domínio Zora": "imagens/areas/dominio-zora.jpg",
+    "Floresta Kokiri": "imagens/areas/floresta-kokiri.jpg",
+    "Floresta Perdida": "imagens/areas/floresta-perdida.jpg",
+    "Fonte Zora": "imagens/areas/fonte-zora.jpg",
+    "Grande Árvore Deko": "imagens/areas/grande-arvore-deko.jpg",
+    "Lago Hylia": "imagens/areas/lago-hylia.jpg",
+    "Rancho Lon Lon": "imagens/areas/rancho-lon-lon.jpg",
+    "Rio Zora": "imagens/areas/rio-zora.jpg",
+    "Templo da Floresta": "imagens/areas/templo-da-floresta.jpg",
+    "Trilha da Montanha da Morte": "imagens/areas/trilha-da-montanha-da-morte.jpg",
     "Vila Kakariko": "imagens/areas/vila-kakariko.jpg"
 };
 
