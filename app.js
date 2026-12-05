@@ -88,6 +88,23 @@ function updateSectionTitles() {
     });
 }
 
+// Cor do banner de cada área (estilo tela de Progresso de Conclusão do jogo)
+const bannerColors = {
+    "Floresta Kokiri": "#3f8f3a", "Floresta Perdida": "#256b35", "Campo de Hyrule": "#5c9a3f",
+    "Rancho Lon Lon": "#9a7a3e", "Cidade do Castelo": "#5a74b0", "Castelo de Hyrule": "#4b5fa0",
+    "Vila Kakariko": "#b0683a", "Cemitério": "#585880", "Trilha da Montanha da Morte": "#8a6446",
+    "Cidade Goron": "#b05a2c", "Cratera da Montanha da Morte": "#d0481a", "Rio Zora": "#2f84b8",
+    "Domínio Zora": "#2a92c4", "Fonte Zora": "#3aa4cc", "Lago Hylia": "#2f6fd0",
+    "Vale Gerudo": "#c08a3e", "Fortaleza Gerudo": "#c8984a", "Deserto Assombrado": "#bca06a",
+    "Colosso do Deserto": "#c8903f", "Templo do Tempo": "#8497b3",
+    "Grande Árvore Deko": "#3f8f3a", "Caverna dos Dodongos": "#c0502a", "Barriga de Jabu-Jabu": "#4a6ac0",
+    "Templo da Floresta": "#2f8a4a", "Templo do Fogo": "#d0381a", "Templo da Água": "#2f7ad0",
+    "Templo das Sombras": "#7a4aa0", "Templo do Espírito": "#c8a03a", "Fundo do Poço": "#2a7a3a",
+    "Caverna de Gelo": "#4ab8d8", "Castelo de Ganon": "#a02a3a",
+    "Troca de Máscaras": "#b0803a", "Troca de Itens (Biggoron)": "#a8663a",
+    "Bolsas e Melhorias": "#8a6a3a", "Garrafas": "#3a8aa8"
+};
+
 // Guarda referências dos elementos de cada região pra atualizar sem recriar tudo
 const regionElements = {};
 
@@ -109,7 +126,19 @@ function createRegionGroup(regionName, isDungeon) {
     progressFill.className = "region-progress-fill";
     progressTrack.appendChild(progressFill);
 
+    button.style.setProperty("--banner", bannerColors[regionName] || "#7a4b16");
+
+    const pct = document.createElement("div");
+    pct.className = "region-pct";
+    const pctNum = document.createElement("span");
+    pctNum.className = "region-pct-num";
+    const pctCount = document.createElement("span");
+    pctCount.className = "region-pct-count";
+    pct.appendChild(pctNum);
+    pct.appendChild(pctCount);
+
     button.appendChild(label);
+    button.appendChild(pct);
     button.appendChild(progressTrack);
 
     const content = document.createElement("div");
@@ -119,7 +148,7 @@ function createRegionGroup(regionName, isDungeon) {
     div.appendChild(button);
     div.appendChild(content);
 
-    regionElements[regionName] = { group: div, label, progressFill };
+    regionElements[regionName] = { group: div, label, progressFill, pctNum, pctCount };
 
     return div;
 }
@@ -138,6 +167,8 @@ function updateRegionButtonStates() {
         const isDungeon = dungeonsList.includes(regionName);
 
         els.progressFill.style.width = `${percent}%`;
+        els.pctNum.innerHTML = `${percent}<small>%</small>`;
+        els.pctCount.textContent = `${completedCount}/${total}`;
         els.label.textContent = `${isComplete ? '✅ ' : ''}${regionName} ${isDungeon ? '🏰' : ''}`;
         els.group.classList.toggle('region-complete', isComplete);
     });
