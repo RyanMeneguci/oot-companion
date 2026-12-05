@@ -105,6 +105,11 @@ const bannerColors = {
     "Bolsas e Melhorias": "#8a6a3a", "Garrafas": "#3a8aa8"
 };
 
+// Imagens de fundo das faixas (recortes dos prints do jogo, em imagens/areas/)
+const bannerImages = {
+    "Vila Kakariko": "imagens/areas/vila-kakariko.jpg"
+};
+
 // Guarda referências dos elementos de cada região pra atualizar sem recriar tudo
 const regionElements = {};
 
@@ -127,6 +132,10 @@ function createRegionGroup(regionName, isDungeon) {
     progressTrack.appendChild(progressFill);
 
     button.style.setProperty("--banner", bannerColors[regionName] || "#7a4b16");
+    if (bannerImages[regionName]) {
+        button.style.setProperty("--banner-img", 'url("' + bannerImages[regionName] + '")');
+        button.classList.add("has-banner-img");
+    }
 
     const pct = document.createElement("div");
     pct.className = "region-pct";
