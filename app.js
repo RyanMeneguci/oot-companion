@@ -118,7 +118,7 @@ function createRegionGroup(regionName, isDungeon) {
 
     const label = document.createElement("span");
     label.className = "region-btn-label";
-    label.textContent = `${regionName} ${isDungeon ? '🏰' : ''}`;
+    label.textContent = regionName;
 
     const progressTrack = document.createElement("div");
     progressTrack.className = "region-progress-track";
@@ -169,7 +169,7 @@ function updateRegionButtonStates() {
         els.progressFill.style.width = `${percent}%`;
         els.pctNum.innerHTML = `${percent}<small>%</small>`;
         els.pctCount.textContent = `${completedCount}/${total}`;
-        els.label.textContent = `${isComplete ? '✅ ' : ''}${regionName} ${isDungeon ? '🏰' : ''}`;
+        els.label.textContent = `${isComplete ? '✅ ' : ''}${regionName}`;
         els.group.classList.toggle('region-complete', isComplete);
     });
 }
