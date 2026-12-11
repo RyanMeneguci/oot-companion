@@ -125,6 +125,15 @@ const bannerImages = {
     "Rio Zora": "imagens/areas/rio-zora.jpg",
     "Templo da Floresta": "imagens/areas/templo-da-floresta.jpg",
     "Trilha da Montanha da Morte": "imagens/areas/trilha-da-montanha-da-morte.jpg",
+    "Castelo de Ganon": "imagens/areas/castelo-de-ganon.jpg",
+    "Caverna de Gelo": "imagens/areas/caverna-de-gelo.jpg",
+    "Colosso do Deserto": "imagens/areas/colosso-do-deserto.jpg",
+    "Deserto Assombrado": "imagens/areas/deserto-assombrado.jpg",
+    "Fortaleza Gerudo": "imagens/areas/fortaleza-gerudo.jpg",
+    "Templo da Água": "imagens/areas/templo-da-agua.jpg",
+    "Templo do Fogo": "imagens/areas/templo-do-fogo.jpg",
+    "Templo do Tempo": "imagens/areas/templo-do-tempo.jpg",
+    "Vale Gerudo": "imagens/areas/vale-gerudo.jpg",
     "Vila Kakariko": "imagens/areas/vila-kakariko.jpg"
 };
 
