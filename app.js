@@ -134,6 +134,13 @@ const bannerImages = {
     "Templo do Fogo": "imagens/areas/templo-do-fogo.jpg",
     "Templo do Tempo": "imagens/areas/templo-do-tempo.jpg",
     "Vale Gerudo": "imagens/areas/vale-gerudo.jpg",
+    "Templo das Sombras": "imagens/areas/templo-das-sombras.jpg",
+    "Templo do Espírito": "imagens/areas/templo-do-espirito.jpg",
+    "Fundo do Poço": "imagens/areas/fundo-do-poco.jpg",
+    "Troca de Máscaras": "imagens/areas/troca-de-mascaras.jpg",
+    "Troca de Itens (Biggoron)": "imagens/areas/troca-de-itens-biggoron.jpg",
+    "Bolsas e Melhorias": "imagens/areas/bolsas-e-melhorias.jpg",
+    "Garrafas": "imagens/areas/garrafas.jpg",
     "Vila Kakariko": "imagens/areas/vila-kakariko.jpg"
 };
 
