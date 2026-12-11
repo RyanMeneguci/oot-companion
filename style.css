@@ -582,3 +582,27 @@ small {
 
 /* Último slot ocupa a linha inteira quando o total é ímpar */
 .stat-grid .stat-slot:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* ===================== BACKUP ===================== */
+.backup-box {
+    margin: 28px 0 8px;
+    padding: 14px 16px 16px;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.25);
+}
+.backup-box .section-title { margin-top: 0; }
+.backup-box p { color: #cbb988; font-size: 13px; line-height: 1.45; margin: 6px 0 12px; }
+.backup-actions { display: flex; gap: 10px; }
+.backup-actions button {
+    flex: 1;
+    padding: 11px 14px;
+    border-radius: 7px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    background: linear-gradient(160deg, var(--gold-bright), var(--gold-dim));
+    color: #241509;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+.backup-msg { min-height: 1em; margin: 10px 0 0 !important; color: var(--gold-bright) !important; }

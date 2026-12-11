@@ -1,6 +1,7 @@
 let progress = JSON.parse(localStorage.getItem("ootProgress")) || {};
 let currentFilter = "all";
 let currentAge = "all";
+let currentPending = false;
 
 // Item serve para a idade escolhida se for da idade, ou "any" (qualquer uma)
 function matchesAge(item) {
@@ -241,6 +242,7 @@ function renderAndShowRegion(regionName) {
         regions[regionName].forEach(item => {
             if (currentFilter !== "all" && item.type !== currentFilter) return;
             if (!matchesAge(item)) return;
+            if (currentPending && progress[item.id]) return;
             if (searchTerm) {
                 const matchesName = item.name.toLowerCase().includes(searchTerm);
                 const matchesNote = (item.note || "").toLowerCase().includes(searchTerm);
@@ -319,7 +321,7 @@ function applyGlobalFilter() {
         content.classList.remove('show');
     });
 
-    const noFilterActive = currentFilter === "all" && currentAge === "all" && !searchTerm;
+    const noFilterActive = currentFilter === "all" && currentAge === "all" && !currentPending && !searchTerm;
 
     Object.keys(regions).forEach(regionName => {
         const hasMatchingItem = regions[regionName].some(item => {
@@ -327,7 +329,7 @@ function applyGlobalFilter() {
             const matchesSearch = !searchTerm
                 || item.name.toLowerCase().includes(searchTerm)
                 || (item.note || "").toLowerCase().includes(searchTerm);
-            return matchesType && matchesSearch && matchesAge(item);
+            return matchesType && matchesSearch && matchesAge(item) && !(currentPending && progress[item.id]);
         });
 
         const els = regionElements[regionName];
@@ -430,6 +432,11 @@ function updateProgress() {
     updateRegionButtonStates();
 }
 
+function setBackupMsg(t) {
+    const el = document.getElementById("backupMsg");
+    if (el) el.textContent = t;
+}
+
 // ==================== EVENTOS (um único DOMContentLoaded) ====================
 document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".filter-btn").forEach(btn => {
@@ -442,15 +449,69 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    document.querySelectorAll(".age-btn").forEach(btn => {
+    document.querySelectorAll(".age-btn[data-age]").forEach(btn => {
         btn.addEventListener("click", function () {
-            document.querySelectorAll(".age-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".age-btn[data-age]").forEach(b => b.classList.remove("active"));
             this.classList.add("active");
 
             currentAge = this.dataset.age;
             applyGlobalFilter();
         });
     });
+
+    const pendingBtn = document.getElementById("pendingBtn");
+    if (pendingBtn) {
+        pendingBtn.addEventListener("click", function () {
+            currentPending = !currentPending;
+            this.classList.toggle("active", currentPending);
+            applyGlobalFilter();
+        });
+    }
+
+    // ---- Backup do progresso ----
+    const exportBtn = document.getElementById("exportBtn");
+    if (exportBtn) {
+        exportBtn.addEventListener("click", () => {
+            const data = { app: "oot-companion", version: 1, exportedAt: new Date().toISOString(), progress };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "oot-progresso-" + new Date().toISOString().slice(0, 10) + ".json";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+            setBackupMsg("Backup salvo. Guarde o arquivo em um lugar seguro (Drive, e-mail, WhatsApp).");
+        });
+    }
+    const importBtn = document.getElementById("importBtn");
+    const importFile = document.getElementById("importFile");
+    if (importBtn && importFile) {
+        importBtn.addEventListener("click", () => importFile.click());
+        importFile.addEventListener("change", () => {
+            const file = importFile.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const data = JSON.parse(reader.result);
+                    const imported = data && data.progress ? data.progress : data;
+                    if (!imported || typeof imported !== "object" || Array.isArray(imported)) throw new Error("formato");
+                    const keys = Object.keys(imported).filter(k => imported[k] === true);
+                    if (!keys.length && !confirm("Esse backup está vazio. Quer mesmo substituir o seu progresso por ele?")) return;
+                    if (!confirm("Importar " + keys.length + " itens marcados? Isso SUBSTITUI o progresso atual deste aparelho.")) return;
+                    const clean = {};
+                    keys.forEach(k => { clean[k] = true; });
+                    localStorage.setItem("ootProgress", JSON.stringify(clean));
+                    location.reload();
+                } catch (e) {
+                    setBackupMsg("Não consegui ler esse arquivo. Use um backup gerado pelo próprio app.");
+                }
+                importFile.value = "";
+            };
+            reader.readAsText(file);
+        });
+    }
 
     const searchInput = document.getElementById("searchInput");
     if (searchInput) {
