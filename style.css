@@ -290,7 +290,7 @@ h3 {
 .region-group button {
     position: relative;
     width: 100%;
-    min-height: 54px;
+    min-height: 88px;
     padding: 8px 16px 10px;
     font-size: 16px;
     font-weight: 600;
@@ -325,10 +325,10 @@ h3 {
     left: 0;
     top: 0;
     bottom: 0;
-    width: 64%;
-    background-image: linear-gradient(rgba(0,0,0,0.22), rgba(0,0,0,0.22)), var(--banner-img);
+    width: 72%;
+    background-image: linear-gradient(rgba(0,0,0,0.14), rgba(0,0,0,0.14)), var(--banner-img);
     background-size: cover;
-    background-position: center 38%;
+    background-position: center 40%;
     -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 100%);
     mask-image: linear-gradient(90deg, #000 55%, transparent 100%);
     z-index: 0;

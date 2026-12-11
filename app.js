@@ -212,7 +212,7 @@ function updateRegionButtonStates() {
         els.progressFill.style.width = `${percent}%`;
         els.pctNum.innerHTML = `${percent}<small>%</small>`;
         els.pctCount.textContent = `${completedCount}/${total}`;
-        els.label.textContent = `${isComplete ? '✅ ' : ''}${regionName}`;
+        els.label.textContent = `${regionName}`;
         els.group.classList.toggle('region-complete', isComplete);
     });
 }
